@@ -21,9 +21,17 @@ public class User {
     @Column(nullable = false)
     private String nickname;
 
+    @Column(nullable = true)
+    private String password;
+
+    @Column(nullable = true, unique = true)
+    private Long githubId;
+
     @Builder
-    public User(String email, String nickname){
+    public User(String email, String nickname, String password, Long githubId){
         this.email = email;
         this.nickname = nickname;
+        this.password = password;
+        this.githubId = githubId;
     }
 }

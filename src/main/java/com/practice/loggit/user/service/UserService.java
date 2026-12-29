@@ -8,6 +8,7 @@ import com.practice.loggit.user.entity.User;
 import com.practice.loggit.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,12 +17,14 @@ import org.springframework.transaction.annotation.Transactional;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Transactional
     public UserResponse create(UserCreateRequest request){
         User user = User.builder()
                 .email(request.getEmail())
                 .nickname(request.getNickname())
+                .password(passwordEncoder.encode(request.getPassword()))
                 .build();
 
         try {

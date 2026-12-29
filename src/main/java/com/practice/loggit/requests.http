@@ -1,0 +1,10 @@
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "email": "a@a.com",
+  "nickname": "테스트"
+}
+
+### 사용자 조회
+GET http://localhost:8080/users/1
